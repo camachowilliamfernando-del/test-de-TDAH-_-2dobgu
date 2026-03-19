@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MenteFocus – TDAH: Detecta & Entrena</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;900&family=Space+Grotesk:wght@300;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div id="stars"></div>
+
+<!-- ═══════════════ NAVEGACIÓN ═══════════════ -->
+<nav>
+  <div class="logo">🧠 MenteFocus</div>
+  <div class="nav-tabs">
+    <button class="nav-tab active" onclick="showScreen('home')">Inicio</button>
+    <button class="nav-tab"        onclick="showScreen('test')">Test TDAH</button>
+    <button class="nav-tab"        onclick="showScreen('games')">Juegos</button>
+    <button class="nav-tab"        onclick="showScreen('tips')">Consejos</button>
+  </div>
+</nav>
+
+<!-- ═══════════════ INICIO ═══════════════════ -->
+<div id="screen-home" class="screen active">
+  <div class="hero">
+    <h1>Detecta y Entrena<br>tu Mente</h1>
+    <p>Descubre si tienes indicadores de TDAH a través de actividades interactivas y entrena tu atención, memoria e impulsos con juegos terapéuticos.</p>
+    <div class="flex-center">
+      <button class="btn btn-primary"   onclick="showScreen('test')">🔍 Hacer el Test</button>
+      <button class="btn btn-secondary" onclick="showScreen('games')">🎮 Jugar Ahora</button>
+    </div>
+  </div>
+
+  <div class="hero-cards">
+    <div class="h-card">
+      <div class="icon">🔍</div>
+      <h3>Evaluación</h3>
+      <p>Cuestionario basado en criterios del DSM-5 para indicadores de TDAH.</p>
+    </div>
+    <div class="h-card">
+      <div class="icon">🎮</div>
+      <h3>Juegos Terapéuticos</h3>
+      <p>5 actividades diseñadas para mejorar atención, memoria e impulso.</p>
+    </div>
+    <div class="h-card">
+      <div class="icon">🧘</div>
+      <h3>Técnicas de Calma</h3>
+      <p>Ejercicios de respiración y mindfulness para regular el sistema nervioso.</p>
+    </div>
+    <div class="h-card">
+      <div class="icon">📊</div>
+      <h3>Tu Progreso</h3>
+      <p>Seguimiento de resultados y evolución en cada sesión.</p>
+    </div>
+  </div>
+
+  <div class="disclaimer">
+    ⚠️ <strong>Aviso importante:</strong> Esta herramienta es educativa e informativa.
+    No reemplaza el diagnóstico clínico de un especialista. Si los resultados indican
+    niveles altos, consulta a un neuropsicólogo o psiquiatra infantil/adulto.
+  </div>
+</div>
+
+<!-- ═══════════════ TEST TDAH ════════════════ -->
+<div id="screen-test" class="screen">
+  <div class="sec-title">🔍 Evaluación de Indicadores TDAH</div>
+  <div class="sec-sub">Responde con honestidad. Cada respuesta se basa en los últimos 6 meses.</div>
+
+  <!-- Cuestionario -->
+  <div id="test-section">
+    <div class="q-progress-bar">
+      <div class="q-progress-fill" id="q-fill" style="width:0%"></div>
+    </div>
+    <div id="q-container"></div>
+    <div class="flex-center mt1">
+      <button class="btn btn-secondary" id="q-back" onclick="qPrev()" style="display:none">← Anterior</button>
+      <button class="btn btn-primary"   id="q-next" onclick="qNext()">Siguiente →</button>
+    </div>
+    <p class="text-center mt1" style="color:var(--muted);font-size:.8rem" id="q-counter"></p>
+  </div>
+
+  <!-- Resultados -->
+  <div id="result-section" style="display:none">
+    <div class="result-card" id="result-main"></div>
+    <div class="dim-grid"    id="dim-grid"></div>
+    <div id="result-details"></div>
+    <div class="flex-center mt2">
+      <button class="btn btn-primary"   onclick="showScreen('games')">🎮 Entrenar con Juegos</button>
+      <button class="btn btn-secondary" onclick="resetTest()">🔄 Repetir Test</button>
+    </div>
+    <div class="disclaimer mt1">
+      ⚠️ Estos resultados son orientativos. Solo un profesional puede diagnosticar el TDAH.
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ JUEGOS ═══════════════════ -->
+<div id="screen-games" class="screen">
+  <div class="sec-title">🎮 Juegos Terapéuticos</div>
+  <div class="sec-sub">Cada juego trabaja una dimensión del TDAH. Juega diariamente para mejores resultados.</div>
+
+  <div class="stats-grid">
+    <div class="stat-box"><div class="s-num" id="stat-sessions">0</div><div class="s-label">Sesiones</div></div>
+    <div class="stat-box"><div class="s-num" id="stat-points">0</div><div class="s-label">Puntos</div></div>
+    <div class="stat-box"><div class="s-num" id="stat-streak">0</div><div class="s-label">Racha días</div></div>
+  </div>
+
+  <div class="games-grid">
+    <div class="game-card" onclick="openGame('simon')">
+      <div class="game-icon">🔴</div>
+      <h3>Simón Dice</h3>
+      <p>Memoriza y repite secuencias de colores. Entrena la memoria de trabajo.</p>
+      <span class="game-tag tag-memory">Memoria de trabajo</span>
+    </div>
+    <div class="game-card" onclick="openGame('stop')">
+      <div class="game-icon">🛑</div>
+      <h3>Stop Signal</h3>
+      <p>Pulsa cuando veas verde, ¡detente cuando sea rojo! Controla tus impulsos.</p>
+      <span class="game-tag tag-impulse">Control de impulsos</span>
+    </div>
+    <div class="game-card" onclick="openGame('balloon')">
+      <div class="game-icon">🎈</div>
+      <h3>Globos de Atención</h3>
+      <p>Pincha solo los globos del color indicado. Atención selectiva pura.</p>
+      <span class="game-tag tag-attention">Atención selectiva</span>
+    </div>
+    <div class="game-card" onclick="openGame('memory')">
+      <div class="game-icon">🃏</div>
+      <h3>Memoria Oculta</h3>
+      <p>Encuentra las parejas de cartas. Potencia la memoria visual y concentración.</p>
+      <span class="game-tag tag-memory">Memoria visual</span>
+    </div>
+    <div class="game-card" onclick="openGame('breathing')">
+      <div class="game-icon">🧘</div>
+      <h3>Respiración 4-7-8</h3>
+      <p>Técnica de respiración para calmar el sistema nervioso e hiperactividad.</p>
+      <span class="game-tag tag-calm">Regulación emocional</span>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ CONSEJOS ════════════════ -->
+<div id="screen-tips" class="screen">
+  <div class="sec-title">💡 Estrategias para el TDAH</div>
+  <div class="sec-sub">Técnicas basadas en evidencia para el día a día.</div>
+
+  <div class="tips-list">
+    <div class="tip-item">
+      <h4>⏱️ Técnica Pomodoro Adaptada</h4>
+      <p>Trabaja en bloques de 15-20 minutos (no 25) seguidos de 5 minutos de descanso activo.
+         El cerebro TDAH se beneficia de intervalos más cortos. Usa un temporizador visible.</p>
+    </div>
+    <div class="tip-item tip2">
+      <h4>📋 Externaliza la Memoria</h4>
+      <p>No confíes en la memoria de trabajo: anota TODO inmediatamente. Usa notas adhesivas
+         de colores, listas de tareas físicas o digitales. El TDAH deteriora la memoria prospectiva.</p>
+    </div>
+    <div class="tip-item tip3">
+      <h4>🏃 Ejercicio Antes de Estudiar</h4>
+      <p>20-30 minutos de ejercicio cardiovascular aumentan la dopamina y noradrenalina,
+         mejorando la concentración hasta 2 horas. Ideal antes de tareas complejas.</p>
+    </div>
+    <div class="tip-item tip4">
+      <h4>🎧 Ruido Blanco / Música Instrumental</h4>
+      <p>El ruido de fondo moderado (café, lluvia, lo-fi sin letra) mejora la concentración
+         en personas con TDAH al estimular suavemente el córtex prefrontal.</p>
+    </div>
+    <div class="tip-item">
+      <h4>🌟 Sistema de Recompensas Inmediatas</h4>
+      <p>El cerebro TDAH necesita recompensas inmediatas. Crea un sistema propio: puntos
+         por tareas completadas, pequeñas recompensas al terminar bloques de trabajo.</p>
+    </div>
+    <div class="tip-item tip2">
+      <h4>🌙 Higiene del Sueño Estricta</h4>
+      <p>El TDAH empeora drásticamente con falta de sueño. Hora fija para dormir y despertar
+         (incluso fines de semana), sin pantallas 1h antes, habitación fresca y oscura.</p>
+    </div>
+    <div class="tip-item tip3">
+      <h4>🤝 Cuerpo Doble (Body Doubling)</h4>
+      <p>Estudia o trabaja en presencia de otra persona (aunque estén en silencio). La presencia
+         social activa el sistema de atención en TDAH. Funciona también por videollamada.</p>
+    </div>
+    <div class="tip-item tip4">
+      <h4>🧠 Mindfulness de 3 Minutos</h4>
+      <p>Practicar mindfulness breve (3-5 minutos) reduce la hiperactividad mental y mejora
+         la autorregulación. Usa apps como Headspace o simplemente el juego de respiración aquí.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ MODAL DE JUEGO ══════════ -->
+<div id="gameModal">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h2 id="modal-title">Juego</h2>
+      <button class="modal-close" onclick="closeGame()">✕</button>
+    </div>
+    <div id="modal-content"></div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
